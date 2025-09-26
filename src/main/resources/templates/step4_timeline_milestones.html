@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timeline & Milestones - Interior Design Portal</title>
+    <link rel="stylesheet" href="assets/css/project.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Finteriord3685back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header with Progress Indicator -->
+    <header class="bg-surface border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h1 class="text-xl font-heading font-semibold text-primary">Interior Design Portal</h1>
+                </div>
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="agreement_creation_wizard.html" class="text-text-secondary hover:text-primary transition-smooth">Create Agreement</a>
+                    <a href="agreement_preview_signature.html" class="text-text-secondary hover:text-primary transition-smooth">Preview & Sign</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary hover:bg-primary-50 transition-smooth">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="bg-primary-50 border-t border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-primary">Step 4 of 4: Timeline & Milestones</span>
+                    <span class="text-sm text-text-secondary">100% Complete</span>
+                </div>
+                <div class="w-full bg-primary-200 rounded-full h-2">
+                    <div class="bg-accent h-2 rounded-full transition-all duration-500" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form Area -->
+            <div class="lg:col-span-2">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6">
+                    <!-- Step Header -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-heading font-semibold text-primary mb-2">Timeline & Project Milestones</h2>
+                        <p class="text-text-secondary">Define your project timeline and any specific notes or constraints.</p>
+                    </div>
+                    <!-- Form -->
+                    <form id="timelineForm" class="space-y-6">
+                        <!-- Project Timeline Section -->
+                        <div class="bg-primary-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-calendar-alt text-accent mr-2"></i>
+                                Project Timeline
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="projectStartDate" class="block text-sm font-medium text-primary mb-2">
+                                        Expected Start Date <span class="text-error">*</span>
+                                    </label>
+                                    <input type="date" id="projectStartDate" name="projectStartDate" required readonly class="w-full px-3 py-2 border border-border rounded-md bg-gray-100 cursor-not-allowed focus:outline-none" />
+                                </div>
+                                <div>
+                                    <label for="totalDuration" class="block text-sm font-medium text-primary mb-2">
+                                        Estimated Duration <span class="text-error">*</span>
+                                    </label>
+                                    <select id="totalDuration" name="totalDuration" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth">
+                                        <option value="">Select duration</option>
+                                        <option value="4-6-weeks">4-6 weeks</option>
+                                        <option value="8-12-weeks">8-12 weeks</option>
+                                        <option value="3-4-months">3-4 months</option>
+                                        <option value="5-6-months">5-6 months</option>
+                                        <option value="6-plus-months">6+ months</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <label for="timelineNotes" class="block text-sm font-medium text-primary mb-2">
+                                    Timeline Notes & Constraints
+                                </label>
+                                <textarea id="timelineNotes" name="timelineNotes" rows="3" class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="Any specific scheduling requirements, deadlines, or constraints..."></textarea>
+                            </div>
+                        </div>
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between items-center pt-6 border-t border-border">
+                            <button type="button" id="previousStepBtn" class="px-6 py-2 bg-text-secondary text-white rounded-md hover:bg-secondary-600 transition-smooth">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                Previous
+                            </button>
+                            <div class="flex space-x-3">
+                                <button type="button" id="saveDraftBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Save Draft
+                                </button>
+                                <button type="submit" id="nextStepBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth" disabled>
+                                    Preview Full Agreement
+                                    <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- Preview Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6 sticky top-32">
+                    <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                        <i class="fas fa-calendar text-accent mr-2"></i>
+                        Timeline Summary
+                    </h3>
+                    <!-- Preview Content -->
+                    <div class="bg-primary-50 rounded-lg p-4 mb-4 min-h-[300px] border-2 border-dashed border-primary-200" id="previewContent">
+                        <div class="text-center text-text-secondary">
+                            <i class="fas fa-clock text-4xl mb-3 text-primary-300"></i>
+                            <p class="text-sm">Timeline will appear here as you fill out the form</p>
+                        </div>
+                    </div>
+                    <!-- Progress Summary -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Client Information
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Project Scope
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Service Types
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-primary flex items-center">
+                                <i class="fas fa-circle text-accent mr-2 text-xs"></i>
+                                Timeline & Milestones
+                            </span>
+                            <span class="text-xs text-accent font-medium">In Progress</span>
+                        </div>
+                    </div>
+                    <!-- Help Section -->
+                    <div class="mt-6 pt-6 border-t border-border">
+                        <h4 class="text-sm font-medium text-primary mb-2">Step 4 Tips</h4>
+                        <p class="text-xs text-text-secondary mb-3">
+                            Consider buffer time for approvals and potential delays.
+                        </p>
+                        <button class="text-xs text-accent hover:text-accent-600 transition-smooth">
+                            <i class="fas fa-question-circle mr-1"></i>
+                            Timeline Guide
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span>Draft saved successfully!</span>
+        </div>
+    </div>
+    <!-- Error Toast -->
+    <div id="errorToast" class="fixed top-4 right-4 bg-error text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            <span id="errorMessage">Please fill in all required fields.</span>
+        </div>
+    </div>
+    <script src="assets/js/timeline_milestones.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Service Types - Interior Design Portal</title>
+    <link rel="stylesheet" href="assets/css/project.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Finteriord3685back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header with Progress Indicator -->
+    <header class="bg-surface border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h1 class="text-xl font-heading font-semibold text-primary">Interior Design Portal</h1>
+                </div>
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="agreement_creation_wizard.html" class="text-text-secondary hover:text-primary transition-smooth">Create Agreement</a>
+                    <a href="agreement_preview_signature.html" class="text-text-secondary hover:text-primary transition-smooth">Preview & Sign</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary hover:bg-primary-50 transition-smooth">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="bg-primary-50 border-t border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-primary">Step 3 of 5: Service Types</span>
+                    <span class="text-sm text-text-secondary">75% Complete</span>
+                </div>
+                <div class="w-full bg-primary-200 rounded-full h-2">
+                    <div class="bg-accent h-2 rounded-full transition-all duration-500" style="width: 75%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form Area -->
+            <div class="lg:col-span-2">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6">
+                    <!-- Step Header -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-heading font-semibold text-primary mb-2">Service Types</h2>
+                        <p class="text-text-secondary">Select the specific design services you need for your project.</p>
+                    </div>
+                    <!-- Form -->
+                    <form id="serviceTypesForm" class="space-y-6">
+                        <!-- Core Design Services Section -->
+                        <div class="bg-primary-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-tools text-accent mr-2"></i> Core Design Services
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="space-y-4">
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="consultation" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Initial Consultation</span>
+                                            <p class="text-xs text-text-secondary">Space assessment and design brief discussion</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="space-planning" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Space Planning</span>
+                                            <p class="text-xs text-text-secondary">Layout optimization and furniture arrangement</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="color-consultation" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Color Consultation</span>
+                                            <p class="text-xs text-text-secondary">Color palette development and paint selection</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="furniture-selection" id="furnitureSelectionCheckbox" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Furniture Selection</span>
+                                            <p class="text-xs text-text-secondary">Furniture sourcing and specification</p>
+                                        </div>
+                                    </label>
+                                    <!-- Furniture Selection Button -->
+                                    <div class="ml-6">
+                                        <button type="button" id="selectFurnitureBtn" class="px-4 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth" disabled>
+                                            <i class="fas fa-chair mr-2"></i> Select Furniture
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="lighting-design" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Lighting Design</span>
+                                            <p class="text-xs text-text-secondary">Lighting plan and fixture selection</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="material-selection" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Material Selection</span>
+                                            <p class="text-xs text-text-secondary">Flooring, window treatments, and textiles</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="styling" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Styling & Accessories</span>
+                                            <p class="text-xs text-text-secondary">Decorative accessories and final styling</p>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-start p-3 border border-border rounded-lg hover:bg-accent-50 transition-smooth cursor-pointer">
+                                        <input type="checkbox" name="coreServices" value="project-management" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded mt-1" />
+                                        <div class="ml-3">
+                                            <span class="text-sm font-medium text-primary">Project Management</span>
+                                            <p class="text-xs text-text-secondary">Coordination and timeline management</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2D Plan Upload Section -->
+                        <div class="bg-primary-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-file-upload text-accent mr-2"></i> 2D Plan Upload
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="border border-dashed border-primary-200 rounded-lg p-6 text-center hover:bg-accent-50 transition-smooth">
+                                    <label for="planUpload" class="cursor-pointer">
+                                        <i class="fas fa-cloud-upload-alt text-4xl text-primary-300 mb-3"></i>
+                                        <p class="text-sm font-medium text-primary">Upload Your 2D Floor Plan</p>
+                                        <p class="text-xs text-text-secondary">Please upload your floor plan in PDF format (max 5MB)</p>
+                                        <input type="file" id="planUpload" name="planUpload" accept=".pdf" class="hidden" />
+                                    </label>
+                                </div>
+                                <div class="bg-accent-50 rounded-lg p-4 flex items-center">
+                                    <i class="fas fa-drafting-compass text-accent mr-3 text-2xl"></i>
+                                    <p class="text-sm text-text-secondary">
+                                        Don't have a plan? We come to your place to design.<br />
+                                        <span class="text-xs italic">*Note: A traveling cost will apply for on-site measurements.*</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between items-center pt-6 border-t border-border">
+                            <button type="button" id="previousStepBtn" class="px-6 py-2 bg-text-secondary text-white rounded-md hover:bg-secondary-600 transition-smooth">
+                                <i class="fas fa-arrow-left mr-2"></i> Previous
+                            </button>
+                            <div class="flex space-x-3">
+                                <button type="button" id="saveDraftBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    <i class="fas fa-save mr-2"></i> Save Draft
+                                </button>
+                                <button type="submit" id="nextStepBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth" disabled>
+                                    Next Step <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- Preview Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6 sticky top-32">
+                    <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                        <i class="fas fa-eye text-accent mr-2"></i> Service Summary
+                    </h3>
+                    <!-- Preview Content -->
+                    <div class="bg-primary-50 rounded-lg p-4 mb-4 min-h-[300px] border-2 border-dashed border-primary-200" id="previewContent">
+                        <div class="text-center text-text-secondary">
+                            <i class="fas fa-clipboard-list text-4xl mb-3 text-primary-300"></i>
+                            <p class="text-sm">Selected services will appear here</p>
+                        </div>
+                    </div>
+                    <!-- Progress Sidebar -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i> Client Information
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i> Project Scope
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-primary flex items-center">
+                                <i class="fas fa-circle text-accent mr-2 text-xs"></i> Service Types
+                            </span>
+                            <span class="text-xs text-accent font-medium">In Progress</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-text-secondary flex items-center">
+                                <i class="far fa-circle text-primary-300 mr-2 text-xs"></i> Timeline & Milestones
+                            </span>
+                            <span class="text-xs text-text-secondary">Pending</span>
+                        </div>
+                        
+                    </div>
+                    <!-- Help Section -->
+                    <div class="mt-6 pt-6 border-t border-border">
+                        <h4 class="text-sm font-medium text-primary mb-2">Step 3 Tips</h4>
+                        <p class="text-xs text-text-secondary mb-3">
+                            Select services that align with your project scope and budget. You can always adjust during the consultation phase.
+                        </p>
+                        <button class="text-xs text-accent hover:text-accent-600 transition-smooth">
+                            <i class="fas fa-question-circle mr-1"></i> Service Guide
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span>Draft saved successfully!</span>
+        </div>
+    </div>
+    <!-- Error Toast -->
+    <div id="errorToast" class="fixed top-4 right-4 bg-error text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            <span id="errorMessage">Please select at least one core service.</span>
+        </div>
+    </div>
+   
+    <script src="assets/js/service_type.js"></script>
+</body>
+</html>

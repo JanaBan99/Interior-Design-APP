@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Construction & Design Software</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="..\static\css\styleLog.css">  
+</head>
+<body>
+  <div class="container">
+    <div class="profile-area">
+      <div class="dots-menu">
+        <div class="dots">⋮</div>
+        <div class="dropdown-content">
+          <a href="#"><i class="fas fa-cog"></i> Settings</a>
+          <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+          <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-box">
+      <div class="logo">
+        <i class="fas fa-drafting-compass"></i>
+        <span>Sandun</span>
+      </div>
+      <h2>Powerful software for<br>construction and design</h2>
+      <p class="subtitle"><strong> Sandun Constructions & Designs</strong> has end-to-end tools for 3D renderings, estimates, proposals, invoicing, and project management.</p>
+      
+      <form action="/req/login" method="post" class="auth-form">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Your Email" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="Password" required>
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <button type="submit" class="btn-primary">Login</button>
+        
+       
+        <p class="auth-link">
+          Don't have an account? <a href="signup.html">Sign up</a>
+        </p>
+        <a href="#" class="forgot-password">Forgot password?</a>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

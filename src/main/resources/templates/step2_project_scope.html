@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Scope - Interior Design Portal</title>
+    <link rel="stylesheet" href="assets/css/project.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Finteriord3685back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header with Progress Indicator -->
+    <header class="bg-surface border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h1 class="text-xl font-heading font-semibold text-primary">Interior Design Portal</h1>
+                </div>
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="agreement_creation_wizard.html" class="text-text-secondary hover:text-primary transition-smooth">Create Agreement</a>
+                    <a href="agreement_preview_signature.html" class="text-text-secondary hover:text-primary transition-smooth">Preview & Sign</a>
+                </nav>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary hover:bg-primary-50 transition-smooth">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="bg-primary-50 border-t border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-primary">Step 2 of 5: Project Scope</span>
+                    <span class="text-sm text-text-secondary">50% Complete</span>
+                </div>
+                <div class="w-full bg-primary-200 rounded-full h-2">
+                    <div class="bg-accent h-2 rounded-full transition-all duration-500" style="width: 50%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form Area -->
+            <div class="lg:col-span-2">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6">
+                    <!-- Step Header -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-heading font-semibold text-primary mb-2">Project Scope & Details</h2>
+                        <p class="text-text-secondary">Define the scope of your interior design project including rooms and specific requirements.</p>
+                    </div>
+                    <!-- Form -->
+                    <form id="projectScopeForm" class="space-y-6">
+                        <!-- Project Overview Section -->
+                        <div class="bg-primary-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-home text-accent mr-2"></i> Project Overview
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="projectType" class="block text-sm font-medium text-primary mb-2">
+                                        Project Type <span class="text-error">*</span>
+                                    </label>
+                                    <select id="projectType" name="projectType" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth">
+                                        <option value="">Select project type</option>
+                                        <option value="home">Home</option>
+                                        <option value="office">Office</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="projectDescription" class="block text-sm font-medium text-primary mb-2">
+                                        Project Description <span class="text-error">*</span>
+                                    </label>
+                                    <textarea id="projectDescription" name="projectDescription" rows="4" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="Describe your vision, style preferences, and overall goals for this project..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Room Selection Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-door-open text-accent mr-2"></i> Rooms to be Designed
+                            </h3>
+                            <div id="homeRooms" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="full-home" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Full Home</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="living-room" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Living Room</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="dining-room" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Dining Room</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="kitchen" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Kitchen</span>
+                                    </label>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="bedroom" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Bedroom</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="bathroom" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Bathroom</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="tv-area" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">TV Area</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="officeRooms" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="full-office" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Full Office</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="reception-area" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Reception Area</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="workstation" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Workstation</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="conference-room" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Conference Room</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="executive-cabins" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Executive Cabins</span>
+                                    </label>
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="dining-area" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Dining Area</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="lounge-zones" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Lounge Zones</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="restrooms" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Restrooms</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" name="rooms" value="storage-utility" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                        <span class="ml-2 text-sm text-primary">Storage and Utility Rooms</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="otherRoomInput" class="mt-4 hidden">
+                                <label for="otherRoom" class="block text-sm font-medium text-primary mb-2">
+                                    Specify Other Room(s)
+                                </label>
+                                <input type="text" id="otherRoom" name="otherRoom" class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="Please specify..." />
+                            </div>
+                        </div>
+                        <!-- Style & Preferences Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-palette text-accent mr-2"></i> Style & Preferences
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-primary mb-2">
+                                        Preferred Design Style
+                                    </label>
+                                    <button type="button" id="selectDesignStyleBtn" class="px-4 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                        Select Design Style
+                                    </button>
+                                    <input type="hidden" id="designStyle" name="designStyle" />
+                                </div>
+                                <div>
+                                    <label for="colorPreferences" class="block text-sm font-medium text-primary mb-2">
+                                        Color Preferences
+                                    </label>
+                                    <textarea id="colorPreferences" name="colorPreferences" rows="3" class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="Describe your preferred color palette, any colors you love or want to avoid..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Special Requirements Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-exclamation-circle text-accent mr-2"></i> Special Requirements
+                            </h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-3">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="requirements" value="accessibility" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Accessibility Features</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="requirements" value="pets" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Pet-Friendly Design</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="requirements" value="children" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Child-Safe Design</span>
+                                        </label>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="requirements" value="eco-friendly" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Eco-Friendly Materials</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="requirements" value="smart-home" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Smart Home Integration</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="requirements" value="storage" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Extra Storage Solutions</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="additionalNotes" class="block text-sm font-medium text-primary mb-2">
+                                        Additional Notes & Requirements
+                                    </label>
+                                    <textarea id="additionalNotes" name="additionalNotes" rows="4" class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="Any additional information, specific requirements, or concerns we should know about..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between items-center pt-6 border-t border-border">
+                            <button type="button" id="previousStepBtn" class="px-6 py-2 bg-text-secondary text-white rounded-md hover:bg-secondary-600 transition-smooth">
+                                <i class="fas fa-arrow-left mr-2"></i> Previous
+                            </button>
+                            <div class="flex space-x-3">
+                                <button type="button" id="saveDraftBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    <i class="fas fa-save mr-2"></i> Save Draft
+                                </button>
+                                <button type="submit" id="nextStepBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth" disabled>
+                                    Next Step <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- Preview Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6 sticky top-32">
+                    <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                        <i class="fas fa-eye text-accent mr-2"></i> Agreement Preview
+                    </h3>
+                    <!-- Preview Content -->
+                    <div class="bg-primary-50 rounded-lg p-4 mb-4 min-h-[300px] border-2 border-dashed border-primary-200" id="previewContent">
+                        <div class="text-center text-text-secondary">
+                            <i class="fas fa-file-contract text-4xl mb-3 text-primary-300"></i>
+                            <p class="text-sm">Project scope will appear here as you fill out the form</p>
+                        </div>
+                    </div>
+                    <!-- Progress Summary -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i> Client Information
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-primary flex items-center">
+                                <i class="fas fa-circle text-accent mr-2 text-xs"></i> Project Scope
+                            </span>
+                            <span class="text-xs text-accent font-medium">In Progress</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-text-secondary flex items-center">
+                                <i class="far fa-circle text-primary-300 mr-2 text-xs"></i> Service Types
+                            </span>
+                            <span class="text-xs text-text-secondary">Pending</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-text-secondary flex items-center">
+                                <i class="far fa-circle text-primary-300 mr-2 text-xs"></i> Timeline & Milestones
+                            </span>
+                            <span class="text-xs text-text-secondary">Pending</span>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span>Draft saved successfully!</span>
+        </div>
+    </div>
+    <!-- Error Toast -->
+    <div id="errorToast" class="fixed top-4 right-4 bg-error text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-exclamation-circle mr-2"></i>
+            <span id="errorMessage">Please fill in all required fields.</span>
+        </div>
+    </div>
+   
+    <script src="assets/js/project_scope.js"></script>
+</body>
+</html>

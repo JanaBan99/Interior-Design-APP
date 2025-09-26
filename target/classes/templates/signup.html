@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Construction & Design Software</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styleLog.css">
+</head>
+<body>
+  <div class="container">
+    <div class="profile-area">
+      <div class="dots-menu">
+        <div class="dots">⋮</div>
+        <div class="dropdown-content">
+          <a href="#"><i class="fas fa-cog"></i> Settings</a>
+          <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+          <a href="#"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-box">
+      <div class="logo">
+        <i class="fas fa-drafting-compass"></i>
+        <span> Sandun</span>
+      </div>
+      <h2>Powerful software for<br>construction and design</h2>
+      <p class="subtitle"><strong>Sandun Constructions & Designs</strong> has end-to-end tools for 3D renderings, estimates, proposals, invoicing, and project management.</p>
+      
+      <form action="/req/signup" method="post">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" placeholder="Name" id= "username" name="username" required>
+          <label for="">Name</label>
+        </div>
+        <br>
+        <!-- <div class="input-group">
+          <i class="fas fa-phone"></i>
+          <input type="tel" placeholder="Mobile Number" required>
+        </div> -->
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Your Email"  id="email" name="email" required>
+        </div>
+        <br>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="Create Password" id="password" name="password"  required>
+          <i class="fas fa-eye toggle-password"></i>
+        </div>
+        <br>
+        <div class="password-strength">
+          <div class="strength-bar"></div>
+          <span class="strength-text">Password strength: weak</span>
+        </div>
+  <button type="submit" id="submitBtn" class="btn-primary">Sign Up</button>
+       
+        <p class="auth-link">
+          Already have an account? <a href="login.html">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- <script src="assets/js/script.js"></script>-->
+  <script>
+  document.getElementById('signup').onsubmit = function(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    // Only send username, password, and role (role default USER)
+    const data = {
+      username: username,
+      password: password,
+      role: 'USER'
+    };
+    fetch('/req/signup', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    })
+    .then(response => {
+      if(response.status === 201) {
+        alert('Registration successful!');
+        window.location.href = 'login.html';
+      } else {
+        response.text().then(text => alert('Error: ' + text));
+      }
+    })
+    .catch(() => alert('Network error'));
+  }
+  </script>
+</body>
+</html>

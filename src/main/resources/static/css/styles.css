@@ -1,0 +1,39 @@
+/* Basic layout tweaks */
+html, body {
+  height: 100%;
+}
+
+.sidebar-nav .nav-link,
+.sidebar .nav-link {
+  border-radius: .375rem;
+  padding: .5rem .75rem;
+}
+
+.sidebar-nav .nav-link.active,
+.sidebar .nav-link.active {
+  background-color: rgba(255,255,255,.1);
+}
+
+.table-actions .btn {
+  padding: .25rem .5rem;
+}
+
+.offcanvas.sidebar-nav {
+  width: 260px;
+}
+
+/* Cards */
+.card-header {
+  background: var(--bs-body-bg) !important;
+}
+
+/* Light/Dark fine-tuning */
+[data-bs-theme="dark"] .table-hover tbody tr:hover {
+  color: var(--bs-body-color);
+}
+
+/* Utilities */
+.flex-gap-2 { gap: .5rem; }
+.flex-gap-3 { gap: .75rem; }
+
+

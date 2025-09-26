@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cost Breakdown - Interior Design Portal</title>
+    <link rel="stylesheet" href="assets/css/project.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Finteriord3685back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header with Progress Indicator -->
+    <header class="bg-surface border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h1 class="text-xl font-heading font-semibold text-primary">Interior Design Portal</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="agreement_creation_wizard.html" class="text-text-secondary hover:text-primary transition-smooth">Create Agreement</a>
+                    <a href="agreement_preview_signature.html" class="text-text-secondary hover:text-primary transition-smooth">Preview & Sign</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary hover:bg-primary-50 transition-smooth">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-primary-50 border-t border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-primary">Step 5 of 5: Cost Breakdown</span>
+                    <span class="text-sm text-text-secondary">100% Complete</span>
+                </div>
+                <div class="w-full bg-primary-200 rounded-full h-2">
+                    <div class="bg-success h-2 rounded-full transition-all duration-500" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form Area -->
+            <div class="lg:col-span-2">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6">
+                    <!-- Step Header -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-heading font-semibold text-primary mb-2">Cost Breakdown & Payment Terms</h2>
+                        <p class="text-text-secondary">Define the project costs, payment structure, and terms to finalize your interior design agreement.</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="costBreakdownForm" class="space-y-6">
+                        <!-- Design Fees Section -->
+                        <div class="bg-primary-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-calculator text-accent mr-2"></i>
+                                Design Service Fees
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="consultationFee" class="block text-sm font-medium text-primary mb-2">
+                                        Initial Consultation Fee
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                        <input type="number" id="consultationFee" name="consultationFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="500" value="500" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="designFee" class="block text-sm font-medium text-primary mb-2">
+                                        Design Development Fee <span class="text-error">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                        <input type="number" id="designFee" name="designFee" required class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="3500" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="documentationFee" class="block text-sm font-medium text-primary mb-2">
+                                        Documentation & Drawings
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                        <input type="number" id="documentationFee" name="documentationFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="1200" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="projectManagementFee" class="block text-sm font-medium text-primary mb-2">
+                                        Project Management Fee
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                        <input type="number" id="projectManagementFee" name="projectManagementFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="2800" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="stylingFee" class="block text-sm font-medium text-primary mb-2">
+                                        Styling & Installation Oversight
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                        <input type="number" id="stylingFee" name="stylingFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="1500" />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="additionalServicesFee" class="block text-sm font-medium text-primary mb-2">
+                                        Additional Services
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                        <input type="number" id="additionalServicesFee" name="additionalServicesFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="0" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Design Fee -->
+                            <div class="mt-6 pt-4 border-t border-border">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-medium text-primary">Total Design Fee</span>
+                                    <span class="text-xl font-semibold text-accent" id="totalDesignFee">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Procurement & Installation Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-shopping-cart text-accent mr-2"></i>
+                                Procurement & Installation (Optional)
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center mb-4">
+                                    <input type="checkbox" id="includeProcurement" name="includeProcurement" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                    <label for="includeProcurement" class="ml-2 text-sm font-medium text-primary">Include procurement and installation services</label>
+                                </div>
+
+                                <div id="procurementDetails" class="hidden space-y-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="procurementFee" class="block text-sm font-medium text-primary mb-2">
+                                                Procurement Fee (% of furniture cost)
+                                            </label>
+                                            <div class="relative">
+                                                <input type="number" id="procurementFee" name="procurementFee" min="5" max="30" class="w-full pr-8 pl-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="15" value="15" />
+                                                <span class="absolute right-3 top-2 text-text-secondary">%</span>
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="estimatedFurnitureCost" class="block text-sm font-medium text-primary mb-2">
+                                                Estimated Furniture & Materials Cost
+                                            </label>
+                                            <div class="relative">
+                                                <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                                <input type="number" id="estimatedFurnitureCost" name="estimatedFurnitureCost" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="25000" />
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="installationFee" class="block text-sm font-medium text-primary mb-2">
+                                                Installation & Delivery Fee
+                                            </label>
+                                            <div class="relative">
+                                                <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                                <input type="number" id="installationFee" name="installationFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="2000" />
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label for="expediteFee" class="block text-sm font-medium text-primary mb-2">
+                                                Rush/Expedite Fee (if applicable)
+                                            </label>
+                                            <div class="relative">
+                                                <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                                <input type="number" id="expediteFee" name="expediteFee" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="0" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Calculated Procurement Fee -->
+                                    <div class="bg-white rounded-lg p-4 border border-border">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-sm font-medium text-primary">Calculated Procurement Fee</span>
+                                            <span class="text-lg font-semibold text-accent" id="calculatedProcurementFee">$0.00</span>
+                                        </div>
+                                        <div class="flex justify-between items-center mt-2">
+                                            <span class="text-sm font-medium text-primary">Total Procurement & Installation</span>
+                                            <span class="text-lg font-semibold text-accent" id="totalProcurementFee">$0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Terms Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-credit-card text-accent mr-2"></i>
+                                Payment Terms & Schedule
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="paymentStructure" class="block text-sm font-medium text-primary mb-2">
+                                            Payment Structure <span class="text-error">*</span>
+                                        </label>
+                                        <select id="paymentStructure" name="paymentStructure" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth">
+                                            <option value>Select payment structure</option>
+                                            <option value="50-50">50% Deposit + 50% on Completion</option>
+                                            <option value="33-33-34">33% Deposit + 33% Midway + 34% on Completion</option>
+                                            <option value="25-25-25-25">25% per Phase (4 payments)</option>
+                                            <option value="custom">Custom Payment Schedule</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label for="depositAmount" class="block text-sm font-medium text-primary mb-2">
+                                            Deposit Amount <span class="text-error">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                                            <input type="number" id="depositAmount" name="depositAmount" required class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="4500" readonly />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="paymentMethods" class="block text-sm font-medium text-primary mb-2">
+                                            Accepted Payment Methods <span class="text-error">*</span>
+                                        </label>
+                                        <select id="paymentMethods" name="paymentMethods" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth">
+                                            <option value>Select payment methods</option>
+                                            <option value="check-bank-transfer">Check & Bank Transfer</option>
+                                            <option value="credit-card">Credit Card</option>
+                                            <option value="all-methods">All Methods Accepted</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <label for="paymentTerms" class="block text-sm font-medium text-primary mb-2">
+                                            Payment Terms <span class="text-error">*</span>
+                                        </label>
+                                        <select id="paymentTerms" name="paymentTerms" required class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth">
+                                            <option value>Select payment terms</option>
+                                            <option value="net-15">Net 15 days</option>
+                                            <option value="net-30">Net 30 days</option>
+                                            <option value="due-on-receipt">Due on receipt</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Payment Schedule -->
+                                <div id="customPaymentSchedule" class="hidden">
+                                    <h4 class="text-sm font-medium text-primary mb-3">Custom Payment Schedule</h4>
+                                    <div class="space-y-3" id="paymentScheduleContainer">
+                                        <!-- Payment schedule items will be added dynamically -->
+                                    </div>
+                                    <button type="button" id="addPaymentBtn" class="mt-3 px-4 py-2 bg-accent text-white text-sm rounded-md hover:bg-accent-600 transition-smooth">
+                                        <i class="fas fa-plus mr-2"></i>
+                                        Add Payment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Terms & Conditions Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-file-contract text-accent mr-2"></i>
+                                Additional Terms & Conditions
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-3">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="terms" value="travel-expenses" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Travel expenses (if applicable)</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="terms" value="change-order-fees" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Change order fees apply</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="terms" value="overtime-rates" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Overtime rates for expedited work</span>
+                                        </label>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="terms" value="cancellation-policy" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Cancellation policy applies</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="terms" value="warranty-terms" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Design warranty included</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" name="terms" value="intellectual-property" class="w-4 h-4 text-accent border-border focus:ring-accent focus:ring-2 rounded" />
+                                            <span class="ml-2 text-sm text-primary">Intellectual property protection</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="additionalTerms" class="block text-sm font-medium text-primary mb-2">
+                                        Additional Terms & Notes
+                                    </label>
+                                    <textarea id="additionalTerms" name="additionalTerms" rows="4" class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="Any additional terms, conditions, or special agreements..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project Total Summary -->
+                        <div class="bg-gray-800 text-white rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium mb-4 flex items-center">
+                                <i class="fas fa-receipt text-accent mr-2"></i>
+                                Project Total Summary
+                            </h3>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">Design Services Total</span>
+                                    <span class="font-medium" id="summaryDesignTotal">$0.00</span>
+                                </div>
+                                <div class="flex justify-between items-center" id="summaryProcurementRow" style="display: none;">
+                                    <span class="text-sm">Procurement & Installation Total</span>
+                                    <span class="font-medium" id="summaryProcurementTotal">$0.00</span>
+                                </div>
+                                <div class="border-t border-gray-600 pt-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xl font-semibold">Grand Total</span>
+                                        <span class="text-2xl font-bold text-accent" id="grandTotal">$0.00</span>
+                                    </div>
+                                </div>
+                                <div class="text-sm text-gray-300 mt-3">
+                                    <p>* Furniture and material costs are estimates and subject to change based on final selections</p>
+                                    <p>* All prices are in USD and exclude applicable taxes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="flex justify-between items-center pt-6 border-t border-border">
+                            <button type="button" id="previousStepBtn" class="px-6 py-2 bg-text-secondary text-white rounded-md hover:bg-secondary-600 transition-smooth">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                Previous
+                            </button>
+
+                            <div class="flex space-x-3">
+                                <button type="button" id="saveDraftBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Save Draft
+                                </button>
+
+                                <button type="submit" id="generateAgreementBtn" class="px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    <i class="fas fa-file-contract mr-2"></i>
+                                    Generate Agreement
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6 sticky top-32">
+                    <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                        <i class="fas fa-dollar-sign text-accent mr-2"></i>
+                        Cost Summary
+                    </h3>
+
+                    <!-- Preview Content -->
+                    <div class="bg-primary-50 rounded-lg p-4 mb-4 min-h-[300px] border-2 border-dashed border-primary-200" id="previewContent">
+                        <div class="text-center text-text-secondary">
+                            <i class="fas fa-chart-pie text-4xl mb-3 text-primary-300"></i>
+                            <p class="text-sm">Cost breakdown will appear here</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Summary -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Client Information
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Project Scope
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Service Types
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-success flex items-center">
+                                <i class="fas fa-check-circle text-success mr-2 text-xs"></i>
+                                Timeline & Milestones
+                            </span>
+                            <span class="text-xs text-success font-medium">Complete</span>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-primary flex items-center">
+                                <i class="fas fa-circle text-accent mr-2 text-xs"></i>
+                                Cost Breakdown
+                            </span>
+                            <span class="text-xs text-accent font-medium">In Progress</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="mt-6 pt-6 border-t border-border">
+                        <button id="previewAgreementBtn" class="w-full px-4 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                            <i class="fas fa-eye mr-2"></i>
+                            Preview Full Agreement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span>Draft saved successfully!</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('costBreakdownForm');
+            const saveDraftBtn = document.getElementById('saveDraftBtn');
+            const generateAgreementBtn = document.getElementById('generateAgreementBtn');
+            const previousStepBtn = document.getElementById('previousStepBtn');
+            const previewAgreementBtn = document.getElementById('previewAgreementBtn');
+            const successToast = document.getElementById('successToast');
+            const previewContent = document.getElementById('previewContent');
+
+            // Fee calculation elements
+            const feeInputs = form.querySelectorAll('input[type="number"]');
+            const includeProcurement = document.getElementById('includeProcurement');
+            const procurementDetails = document.getElementById('procurementDetails');
+            const paymentStructure = document.getElementById('paymentStructure');
+            const customPaymentSchedule = document.getElementById('customPaymentSchedule');
+
+            // Toggle procurement section
+            includeProcurement.addEventListener('change', function() {
+                if (this.checked) {
+                    procurementDetails.classList.remove('hidden');
+                } else {
+                    procurementDetails.classList.add('hidden');
+                }
+                calculateTotals();
+                updatePreview();
+            });
+
+            // Toggle custom payment schedule
+            paymentStructure.addEventListener('change', function() {
+                if (this.value === 'custom') {
+                    customPaymentSchedule.classList.remove('hidden');
+                } else {
+                    customPaymentSchedule.classList.add('hidden');
+                    calculateDeposit();
+                }
+            });
+
+            // Add payment functionality
+            document.getElementById('addPaymentBtn').addEventListener('click', function() {
+                addPaymentScheduleItem();
+            });
+
+            function addPaymentScheduleItem() {
+                const container = document.getElementById('paymentScheduleContainer');
+                const itemCount = container.children.length + 1;
+                
+                const paymentItem = document.createElement('div');
+                paymentItem.className = 'grid grid-cols-1 md:grid-cols-3 gap-3 items-end';
+                paymentItem.innerHTML = `
+                    <div>
+                        <label class="block text-sm font-medium text-primary mb-2">Payment ${itemCount}</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2 text-text-secondary">$</span>
+                            <input type="number" name="customPayment${itemCount}" class="w-full pl-8 pr-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" placeholder="0" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-primary mb-2">Due Date</label>
+                        <input type="date" name="customPaymentDate${itemCount}" class="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-smooth" />
+                    </div>
+                    <div>
+                        <button type="button" class="px-3 py-2 bg-error text-white rounded-md hover:bg-red-600 transition-smooth remove-payment">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(paymentItem);
+                
+                // Add remove functionality
+                paymentItem.querySelector('.remove-payment').addEventListener('click', function() {
+                    paymentItem.remove();
+                    updatePaymentLabels();
+                });
+            }
+
+            function updatePaymentLabels() {
+                const container = document.getElementById('paymentScheduleContainer');
+                Array.from(container.children).forEach((item, index) => {
+                    const label = item.querySelector('label');
+                    label.textContent = `Payment ${index + 1}`;
+                });
+            }
+
+            // Calculate totals
+            function calculateTotals() {
+                const consultationFee = parseFloat(document.getElementById('consultationFee').value) || 0;
+                const designFee = parseFloat(document.getElementById('designFee').value) || 0;
+                const documentationFee = parseFloat(document.getElementById('documentationFee').value) || 0;
+                const projectManagementFee = parseFloat(document.getElementById('projectManagementFee').value) || 0;
+                const stylingFee = parseFloat(document.getElementById('stylingFee').value) || 0;
+                const additionalServicesFee = parseFloat(document.getElementById('additionalServicesFee').value) || 0;
+
+                const totalDesignFee = consultationFee + designFee + documentationFee + projectManagementFee + stylingFee + additionalServicesFee;
+                document.getElementById('totalDesignFee').textContent = formatCurrency(totalDesignFee);
+                document.getElementById('summaryDesignTotal').textContent = formatCurrency(totalDesignFee);
+
+                let totalProcurementFee = 0;
+                if (includeProcurement.checked) {
+                    const procurementPercent = parseFloat(document.getElementById('procurementFee').value) || 15;
+                    const furnitureCost = parseFloat(document.getElementById('estimatedFurnitureCost').value) || 0;
+                    const installationFee = parseFloat(document.getElementById('installationFee').value) || 0;
+                    const expediteFee = parseFloat(document.getElementById('expediteFee').value) || 0;
+                    
+                    const calculatedProcurement = furnitureCost * (procurementPercent / 100);
+                    totalProcurementFee = calculatedProcurement + installationFee + expediteFee + furnitureCost;
+                    
+                    document.getElementById('calculatedProcurementFee').textContent = formatCurrency(calculatedProcurement);
+                    document.getElementById('totalProcurementFee').textContent = formatCurrency(totalProcurementFee);
+                    document.getElementById('summaryProcurementTotal').textContent = formatCurrency(totalProcurementFee);
+                    document.getElementById('summaryProcurementRow').style.display = 'flex';
+                } else {
+                    document.getElementById('summaryProcurementRow').style.display = 'none';
+                }
+
+                const grandTotal = totalDesignFee + totalProcurementFee;
+                document.getElementById('grandTotal').textContent = formatCurrency(grandTotal);
+
+                calculateDeposit();
+            }
+
+            function calculateDeposit() {
+                const grandTotal = parseFloat(document.getElementById('grandTotal').textContent.replace(/[$,]/g, '')) || 0;
+                const paymentStructureValue = paymentStructure.value;
+                
+                let depositPercent = 50; // Default 50%
+                switch(paymentStructureValue) {
+                    case '50-50': depositPercent = 50; break;
+                    case '33-33-34': depositPercent = 33; break;
+                    case '25-25-25-25': depositPercent = 25; break;
+                    case 'custom': return; // Don't auto-calculate for custom
+                }
+
+                const depositAmount = grandTotal * (depositPercent / 100);
+                document.getElementById('depositAmount').value = depositAmount.toFixed(0);
+            }
+
+            function formatCurrency(amount) {
+                return new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD'
+                }).format(amount);
+            }
+
+            // Update preview
+            function updatePreview() {
+                const totalDesign = parseFloat(document.getElementById('totalDesignFee').textContent.replace(/[$,]/g, '')) || 0;
+                const totalProcurement = includeProcurement.checked ? 
+                    parseFloat(document.getElementById('totalProcurementFee').textContent.replace(/[$,]/g, '')) || 0 : 0;
+                const grandTotal = parseFloat(document.getElementById('grandTotal').textContent.replace(/[$,]/g, '')) || 0;
+                
+                let previewHTML = '<div class="text-left space-y-3">';
+                
+                if (totalDesign > 0) {
+                    previewHTML += '<div><h4 class="font-medium text-primary text-xs mb-2">Design Services</h4>';
+                    previewHTML += `<p class="text-xs text-text-secondary">${formatCurrency(totalDesign)}</p></div>`;
+                }
+                
+                if (totalProcurement > 0) {
+                    previewHTML += '<div><h4 class="font-medium text-primary text-xs mb-2">Procurement & Installation</h4>';
+                    previewHTML += `<p class="text-xs text-text-secondary">${formatCurrency(totalProcurement)}</p></div>`;
+                }
+                
+                if (grandTotal > 0) {
+                    previewHTML += '<div><h4 class="font-medium text-primary text-xs mb-2">Project Total</h4>';
+                    previewHTML += `<p class="text-sm font-semibold text-accent">${formatCurrency(grandTotal)}</p></div>`;
+                }
+                
+                const paymentStructureValue = paymentStructure.value;
+                if (paymentStructureValue) {
+                    previewHTML += '<div><h4 class="font-medium text-primary text-xs mb-2">Payment Structure</h4>';
+                    previewHTML += `<p class="text-xs text-text-secondary">${paymentStructureValue.replace('-', ' ')}</p></div>`;
+                }
+                
+                previewHTML += '</div>';
+                
+                if (totalDesign === 0 && totalProcurement === 0) {
+                    previewHTML = `<div class="text-center text-text-secondary">
+                        <i class="fas fa-chart-pie text-4xl mb-3 text-primary-300"></i>
+                        <p class="text-sm">Cost breakdown will appear here</p>
+                    </div>`;
+                }
+                
+                previewContent.innerHTML = previewHTML;
+            }
+
+            // Listen for form changes
+            feeInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    calculateTotals();
+                    updatePreview();
+                });
+            });
+
+            paymentStructure.addEventListener('change', updatePreview);
+
+            // Load saved data
+            const savedStep5Data = localStorage.getItem('step5Data');
+            if (savedStep5Data) {
+                const data = JSON.parse(savedStep5Data);
+                Object.keys(data).forEach(key => {
+                    if (Array.isArray(data[key])) {
+                        data[key].forEach(value => {
+                            const checkbox = form.querySelector(`[name="${key}"][value="${value}"]`);
+                            if (checkbox) checkbox.checked = true;
+                        });
+                    } else {
+                        const field = form.querySelector(`[name="${key}"]`);
+                        if (field) {
+                            if (field.type === 'checkbox') {
+                                field.checked = data[key];
+                                if (field.id === 'includeProcurement' && data[key]) {
+                                    procurementDetails.classList.remove('hidden');
+                                }
+                            } else {
+                                field.value = data[key];
+                            }
+                        }
+                    }
+                });
+                calculateTotals();
+                updatePreview();
+            }
+
+            // Navigation
+            previousStepBtn.addEventListener('click', function() {
+                window.location.href = 'step4_timeline_milestones.html';
+            });
+
+            previewAgreementBtn.addEventListener('click', function() {
+                // Save current data before navigating
+                saveDraftBtn.click();
+                setTimeout(() => {
+                    window.location.href = 'agreement_preview_signature.html';
+                }, 500);
+            });
+
+            // Save draft
+            saveDraftBtn.addEventListener('click', function() {
+                const data = {};
+                const checkboxGroups = ['terms'];
+                
+                checkboxGroups.forEach(group => {
+                    data[group] = Array.from(document.querySelectorAll(`input[name="${group}"]:checked`)).map(cb => cb.value);
+                });
+                
+                const formData = new FormData(form);
+                for (let [key, value] of formData.entries()) {
+                    if (!checkboxGroups.includes(key)) {
+                        data[key] = value;
+                    }
+                }
+                
+                // Save special fields
+                data.includeProcurement = includeProcurement.checked;
+                
+                localStorage.setItem('step5Data', JSON.stringify(data));
+                showToast();
+            });
+
+            function showToast() {
+                successToast.classList.remove('hidden');
+                setTimeout(() => {
+                    successToast.classList.add('hidden');
+                }, 3000);
+            }
+
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate required fields
+                const requiredFields = form.querySelectorAll('[required]');
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.classList.add('border-error');
+                    } else {
+                        field.classList.remove('border-error');
+                    }
+                });
+
+                // Validate minimum design fee
+                const designFee = parseFloat(document.getElementById('designFee').value) || 0;
+                if (designFee < 100) {
+                    isValid = false;
+                    alert('Design fee must be at least $100.');
+                    document.getElementById('designFee').classList.add('border-error');
+                }
+
+                if (isValid) {
+                    // Save all form data
+                    saveDraftBtn.click();
+                    
+                    // Compile all step data
+                    const allData = {
+                        step1: JSON.parse(localStorage.getItem('step1Data') || '{}'),
+                        step2: JSON.parse(localStorage.getItem('step2Data') || '{}'),
+                        step3: JSON.parse(localStorage.getItem('step3Data') || '{}'),
+                        step4: JSON.parse(localStorage.getItem('step4Data') || '{}'),
+                        step5: JSON.parse(localStorage.getItem('step5Data') || '{}')
+                    };
+                    
+                    localStorage.setItem('completeAgreementData', JSON.stringify(allData));
+                    
+                    // Navigate to preview
+                    window.location.href = 'agreement_preview_signature.html';
+                }
+            });
+
+            // Initialize calculations
+            calculateTotals();
+            updatePreview();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agreement Creation Wizard - Interior Design Portal</title>
+    <link rel="stylesheet" href="/css/agreement_wizard.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Header with Progress Indicator -->
+    <header class="bg-surface border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-accent mr-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h1 class="text-xl font-heading font-semibold text-primary">Interior Design Portal</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="agreement_creation_wizard.html" class="text-accent font-medium">Create Agreement</a>
+                    <a href="agreement_preview_signature.html" class="text-text-secondary hover:text-primary transition-smooth">Preview & Sign</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-md text-text-secondary hover:text-primary hover:bg-primary-50 transition-smooth mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="bg-primary-50 border-t border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-sm font-medium text-primary">Step 1 of 5: Client Information</span>
+                    <span class="text-sm text-text-secondary">25% Complete</span>
+                </div>
+                <div class="w-full bg-primary-200 rounded-full h-2">
+                    <div class="bg-accent h-2 rounded-full transition-all duration-500 progress-bar" style="width: 25%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Main Form Area -->
+            <div class="lg:col-span-2">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6">
+                    <!-- Step Header -->
+                    <div class="mb-8">
+                        <h2 class="text-2xl font-heading font-semibold text-primary mb-2">Client Information</h2>
+                        <p class="text-text-secondary">Please provide your contact details and project information to get started.</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="clientInfoForm" class="space-y-6">
+                        <!-- Personal Information Section -->
+                        <div class="bg-primary-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-user text-accent mr-2"></i>
+                                Personal Information
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label for="firstName" class="block text-sm font-medium text-primary mb-2">
+                                        First Name <span class="text-error">*</span>
+                                    </label>
+                                    <input type="text" id="firstName" name="firstName" required class="form-input" placeholder="Enter your first name" />
+                                    <div class="error-message hidden" id="firstNameError">First name is required</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="lastName" class="block text-sm font-medium text-primary mb-2">
+                                        Last Name <span class="text-error">*</span>
+                                    </label>
+                                    <input type="text" id="lastName" name="lastName" required class="form-input" placeholder="Enter your last name" />
+                                    <div class="error-message hidden" id="lastNameError">Last name is required</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email" class="block text-sm font-medium text-primary mb-2">
+                                        Email Address <span class="text-error">*</span>
+                                    </label>
+                                    <input type="email" id="email" name="email" required class="form-input" placeholder="your.email@example.com" />
+                                    <div class="error-message hidden" id="emailError">Valid email is required</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone" class="block text-sm font-medium text-primary mb-2">
+                                        Phone Number <span class="text-error">*</span>
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" required class="form-input" placeholder="(555) 123-4567" />
+                                    <div class="error-message hidden" id="phoneError">Phone number is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project Address Section -->
+                        <div class="bg-accent-50 rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-map-marker-alt text-accent mr-2"></i>
+                                Project Address
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="form-group">
+                                    <label for="streetAddress" class="block text-sm font-medium text-primary mb-2">
+                                        Street Address <span class="text-error">*</span>
+                                    </label>
+                                    <input type="text" id="streetAddress" name="streetAddress" required class="form-input" placeholder="123 Main Street" />
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="form-group">
+                                        <label for="city" class="block text-sm font-medium text-primary mb-2">
+                                            City <span class="text-error">*</span>
+                                        </label>
+                                        <input type="text" id="city" name="city" required class="form-input" placeholder="New York" />
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="province" class="block text-sm font-medium text-primary mb-2">
+                                            Province <span class="text-error">*</span>
+                                        </label>
+                                        <select id="state" name="state" required class="form-input">
+                                            <option value>Select Province</option>
+                                            <option value="AL">Western</option>
+                                            <option value="CA">Southern</option>
+                                            <option value="FL">Sabaragamuwa</option>
+                                            <option value="NY">Central</option>
+                                            <option value="TX">Uva</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="zipCode" class="block text-sm font-medium text-primary mb-2">
+                                            ZIP Code <span class="text-error">*</span>
+                                        </label>
+                                        <input type="text" id="zipCode" name="zipCode" required class="form-input" placeholder="10001" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Communication Preferences Section -->
+                        <div class="communication-section rounded-lg p-6">
+                            <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                                <i class="fas fa-comments text-accent mr-2"></i>
+                                Communication Preferences
+                            </h3>
+                            
+                            <div class="space-y-4">
+                                <div class="form-group">
+                                    <label class="block text-sm font-medium text-primary mb-3">
+                                        Preferred Contact Method <span class="text-error">*</span>
+                                    </label>
+                                    <div class="radio-group space-y-2">
+                                        <label class="radio-label flex items-center">
+                                            <input type="radio" name="contactMethod" value="email" required class="radio-input" />
+                                            <span class="ml-2 text-sm text-primary">Email</span>
+                                        </label>
+                                        <label class="radio-label flex items-center">
+                                            <input type="radio" name="contactMethod" value="phone" required class="radio-input" />
+                                            <span class="ml-2 text-sm text-primary">Phone</span>
+                                        </label>
+                                        <label class="radio-label flex items-center">
+                                            <input type="radio" name="contactMethod" value="both" required class="radio-input" />
+                                            <span class="ml-2 text-sm text-primary">Both Email and Phone</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="bestTimeToCall" class="block text-sm font-medium text-primary mb-2">
+                                        Best Time to Call
+                                    </label>
+                                    <select id="bestTimeToCall" name="bestTimeToCall" class="form-input">
+                                        <option value>Select preferred time</option>
+                                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                                        <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                                        <option value="evening">Evening (5 PM - 8 PM)</option>
+                                        <option value="anytime">Anytime</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="form-navigation flex justify-between items-center pt-6 border-t border-border">
+                            <button type="button" disabled class="btn-prev px-6 py-2 bg-primary-200 text-primary-400 rounded-md cursor-not-allowed">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                                Previous
+                            </button>
+
+                            <div class="flex space-x-3">
+                                <button type="button" id="saveDraftBtn" class="btn-secondary px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    <i class="fas fa-save mr-2"></i>
+                                    Save Draft
+                                </button>
+
+                                <button type="submit" id="nextStepBtn" class="btn-primary px-6 py-2 bg-accent text-white rounded-md hover:bg-accent-600 transition-smooth">
+                                    Next Step
+                                    <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-surface rounded-lg shadow-subtle border border-border p-6 sticky top-32">
+                    <h3 class="text-lg font-heading font-medium text-primary mb-4 flex items-center">
+                        <i class="fas fa-eye text-accent mr-2"></i>
+                        Agreement Preview
+                    </h3>
+
+                    <!-- Preview Thumbnail -->
+                    <div class="preview-thumbnail bg-primary-50 rounded-lg p-4 mb-4 min-h-[300px] border-2 border-dashed border-primary-200 flex items-center justify-center">
+                        <div class="text-center text-text-secondary">
+                            <i class="fas fa-file-contract text-4xl mb-3 text-primary-300"></i>
+                            <p class="text-sm">Agreement preview will appear here as you complete each step</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Summary -->
+                    <div class="progress-summary space-y-3">
+                        <div class="progress-item flex items-center justify-between">
+                            <span class="text-sm text-primary flex items-center">
+                                <i class="fas fa-circle text-accent mr-2 text-xs"></i>
+                                Client Information
+                            </span>
+                            <span class="text-xs text-accent font-medium">In Progress</span>
+                        </div>
+
+                        <div class="progress-item flex items-center justify-between">
+                            <span class="text-sm text-text-secondary flex items-center">
+                                <i class="far fa-circle text-primary-300 mr-2 text-xs"></i>
+                                Project Scope
+                            </span>
+                            <span class="text-xs text-text-secondary">Pending</span>
+                        </div>
+
+                        <div class="progress-item flex items-center justify-between">
+                            <span class="text-sm text-text-secondary flex items-center">
+                                <i class="far fa-circle text-primary-300 mr-2 text-xs"></i>
+                                Service Types
+                            </span>
+                            <span class="text-xs text-text-secondary">Pending</span>
+                        </div>
+
+                        <div class="progress-item flex items-center justify-between">
+                            <span class="text-sm text-text-secondary flex items-center">
+                                <i class="far fa-circle text-primary-300 mr-2 text-xs"></i>
+                                Timeline & Milestones
+                            </span>
+                            <span class="text-xs text-text-secondary">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Toast (Hidden by default) -->
+    <div id="successToast" class="toast-success fixed top-4 right-4 bg-success text-white px-6 py-3 rounded-lg shadow-elevated hidden z-50">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span>Draft saved successfully!</span>
+        </div>
+    </div>
+
+    <script src="/js/agreement_wizard.js"></script>
+</body>
+</html>
